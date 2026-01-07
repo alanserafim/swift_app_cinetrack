@@ -6,63 +6,71 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct MediaDetailView: View {
     let media: Media
+    @Environment(\.managedObjectContext) private var viewContext
+    
+    // Procura se este item já existe na base de dados pelo ID (usando %lld para Int64)
+    @FetchRequest var favorites: FetchedResults<MediaEntity>
+    
+    init(media: Media) {
+        self.media = media
+        _favorites = FetchRequest<MediaEntity>(
+            sortDescriptors: [],
+            predicate: NSPredicate(format: "id == %lld", Int64(media.id))
+        )
+    }
+    
+    var isFavorite: Bool { !favorites.isEmpty }
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
-                ZStack(alignment: .bottomTrailing) {
-                    AsyncImage(url: media.fullBackdropURL ?? media.fullPosterURL) { image in
-                        image.resizable().aspectRatio(contentMode: .fill)
-                    } placeholder: {
-                        Rectangle().fill(Color.brandSecondary)
-                    }
-                    .frame(height: 250)
-                    .clipped()
-                    
-                    LinearGradient(gradient: Gradient(colors: [.clear, .brandBackground]), startPoint: .top, endPoint: .bottom)
-                        .frame(height: 100)
-                }
+                AsyncImage(url: media.fullBackdropURL) { $0.resizable().aspectRatio(contentMode: .fill) }
+                    placeholder: { Rectangle().fill(Color.brandSecondary) }
+                .frame(height: 250).clipped()
                 
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(media.displayName)
-                        .font(.title)
-                        .bold()
-                        .foregroundColor(.white)
-                        .minimumScaleFactor(0.6)
-                        .lineLimit(2)
-                    
-                    HStack(spacing: 15) {
-                        HStack {
-                            Image(systemName: "star.fill").foregroundColor(.yellow)
-                            Text(String(format: "%.1f", media.voteAverage))
-                                .foregroundColor(.white)
+                    HStack {
+                        Text(media.displayName).font(.largeTitle).bold().foregroundColor(.white)
+                        Spacer()
+                        Button(action: toggleFavorite) {
+                            Image(systemName: isFavorite ? "bookmark.fill" : "bookmark")
+                                .font(.title)
+                                .foregroundColor(isFavorite ? .brandAccent : .white)
                         }
-                        .fontWeight(.bold)
-                        
-                        Text(media.mediaType == "movie" ? "FILME" : "SÉRIE")
-                            .font(.caption).bold()
-                            .padding(6)
-                            .background(Color.brandAccent)
-                            .foregroundColor(.white)
-                            .cornerRadius(6)
                     }
                     
-                    Text("Sinopse")
-                        .font(.headline)
-                        .foregroundColor(.brandAccent)
+                    Text(media.overview).foregroundColor(.gray).lineSpacing(4)
                     
-                    Text(media.overview)
-                        .font(.body)
-                        .foregroundColor(.gray)
-                        .lineSpacing(5)
-                }
-                .padding()
+                    Button(action: toggleFavorite) {
+                        Label(isFavorite ? "Remover da Lista" : "Adicionar à Lista",
+                              systemImage: isFavorite ? "trash" : "plus.circle")
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(isFavorite ? Color.red.opacity(0.2) : Color.brandAccent)
+                            .foregroundColor(isFavorite ? .red : .white)
+                            .cornerRadius(12)
+                    }
+                }.padding()
             }
         }
         .background(Color.brandBackground.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private func toggleFavorite() {
+        if isFavorite {
+            for item in favorites { viewContext.delete(item) }
+        } else {
+            let newEntity = MediaEntity(context: viewContext)
+            newEntity.id = Int64(media.id)
+            newEntity.title = media.displayName
+            newEntity.mediaType = media.mediaType
+            newEntity.posterPath = media.posterPath
+            newEntity.overview = media.overview
+        }
+        PersistenceController.shared.save()
     }
 }
