@@ -6,13 +6,8 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		1D6A828F2F0D21DF00AEA81D /* README.md in Sources */ = {isa = PBXBuildFile; fileRef = 1D6A828E2F0D21D400AEA81D /* README.md */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		1D6A824B2F0D1D3B00AEA81D /* CineTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CineTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1D6A828E2F0D21D400AEA81D /* README.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -37,7 +32,6 @@
 		1D6A82422F0D1D3B00AEA81D = {
 			isa = PBXGroup;
 			children = (
-				1D6A828E2F0D21D400AEA81D /* README.md */,
 				1D6A824D2F0D1D3B00AEA81D /* CineTrack */,
 				1D6A824C2F0D1D3B00AEA81D /* Products */,
 			);
@@ -125,7 +119,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1D6A828F2F0D21DF00AEA81D /* README.md in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

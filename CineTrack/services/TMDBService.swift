@@ -39,5 +39,12 @@ class TMDBService {
         
         return decodedResponse.results
     }
+    
+    func fetchPopular(type: String) async throws -> [Media] {
+            guard !apiKey.isEmpty else { return [] }
+            let url = URL(string: "\(baseURL)/\(type)/popular?api_key=\(apiKey)&language=pt-BR")!
+            let (data, _) = try await URLSession.shared.data(from: url)
+            return try JSONDecoder().decode(MediaResponse.self, from: data).results
+        }
 }
 

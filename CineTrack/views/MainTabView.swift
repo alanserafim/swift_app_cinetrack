@@ -7,39 +7,39 @@
 import SwiftUI
 import CoreData
 
+
 struct MainTabView: View {
-    @State private var selectedTab = 0
+    init() {
+        // Estilização da TabBar para usar o fundo azul marinho profundo
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor(.brandBackground)
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
     
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView {
             NavigationStack {
                 ExploreView()
             }
-            .tabItem {
-                Label("Explorar", systemImage: "popcorn.fill")
-            }
-            .tag(0)
+            .tabItem { Label("Explorar", systemImage: "house.fill") }
             
             NavigationStack {
                 AIAssistantView()
             }
-            .tabItem {
-                Label("Assistente IA", systemImage: "sparkles")
-            }
-            .tag(1)
+            .tabItem { Label("Assistente IA", systemImage: "sparkles") }
             
             NavigationStack {
                 MyLibraryView()
             }
-            .tabItem {
-                Label("Minha Lista", systemImage: "play.desktopchip.fill")
-            }
-            .tag(2)
+            .tabItem { Label("Minha Lista", systemImage: "bookmark.fill") }
         }
-        .accentColor(.blue)
+        .accentColor(.brandAccent)
     }
 }
 
 #Preview {
     MainTabView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+        .preferredColorScheme(.dark)
 }
