@@ -12,7 +12,6 @@ struct MediaDetailView: View {
     let media: Media
     @Environment(\.managedObjectContext) private var viewContext
     
-    // Procura se este item já existe na base de dados pelo ID (usando %lld para Int64)
     @FetchRequest var favorites: FetchedResults<MediaEntity>
     
     init(media: Media) {
@@ -28,7 +27,8 @@ struct MediaDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
-                AsyncImage(url: media.fullBackdropURL) { $0.resizable().aspectRatio(contentMode: .fill) }
+                // FALLBACK: Se não houver backdropPath salvo, usa o posterURL como fundo
+                AsyncImage(url: media.fullBackdropURL ?? media.fullPosterURL) { $0.resizable().aspectRatio(contentMode: .fit) }
                     placeholder: { Rectangle().fill(Color.brandSecondary) }
                 .frame(height: 250).clipped()
                 
@@ -70,6 +70,8 @@ struct MediaDetailView: View {
             newEntity.mediaType = media.mediaType
             newEntity.posterPath = media.posterPath
             newEntity.overview = media.overview
+            // Nota: Se adicionares backdropPath à entidade no Xcode, descomenta a linha abaixo:
+            // newEntity.backdropPath = media.backdropPath
         }
         PersistenceController.shared.save()
     }

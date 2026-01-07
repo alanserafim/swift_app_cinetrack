@@ -29,3 +29,8 @@ struct CineTrackApp: App {
 }
 
 
+#Preview("Aba Principal") {
+    MainTabView()
+        .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+}
+

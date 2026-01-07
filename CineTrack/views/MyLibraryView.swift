@@ -28,14 +28,14 @@ struct MyLibraryView: View {
             } else {
                 List {
                     ForEach(savedItems) { item in
-                        // Mapeamento seguro da entidade para o modelo da View
+                        // MAPEAMENTO CORRIGIDO: Passamos o título guardado para o campo title do objeto Media
                         let media = Media(
                             id: Int(item.id),
-                            title: item.mediaType == "movie" ? item.title : nil,
-                            name: item.mediaType == "tv" ? item.title : nil,
+                            title: item.title, // Atribuição direta garante que o título não seja nulo
+                            name: nil,
                             overview: item.overview ?? "",
                             posterPath: item.posterPath,
-                            backdropPath: nil,
+                            backdropPath: nil, // Será nil até adicionares o campo à entidade
                             mediaType: item.mediaType,
                             voteAverage: 0.0
                         )
