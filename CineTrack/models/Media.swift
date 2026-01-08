@@ -19,6 +19,8 @@ struct Media: Codable, Identifiable, Hashable {
     let backdropPath: String?
     let mediaType: String?
     let voteAverage: Double
+    let releaseDate: String?      // Para filmes
+    let firstAirDate: String?    // Para séries
     
     enum CodingKeys: String, CodingKey {
         case id, overview, title, name
@@ -26,10 +28,15 @@ struct Media: Codable, Identifiable, Hashable {
         case backdropPath = "backdrop_path"
         case mediaType = "media_type"
         case voteAverage = "vote_average"
+        case releaseDate = "release_date"
+        case firstAirDate = "first_air_date"
     }
     
-    var displayName: String {
-        return title ?? name ?? "Título Desconhecido"
+    var displayName: String { title ?? name ?? "Título Desconhecido" }
+    
+    var releaseYear: String {
+        let date = releaseDate ?? firstAirDate ?? ""
+        return String(date.prefix(4))
     }
     
     var fullPosterURL: URL? {
@@ -42,4 +49,3 @@ struct Media: Codable, Identifiable, Hashable {
         return URL(string: "https://image.tmdb.org/t/p/w780\(path)")
     }
 }
-

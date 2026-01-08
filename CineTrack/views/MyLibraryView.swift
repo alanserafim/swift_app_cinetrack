@@ -28,16 +28,17 @@ struct MyLibraryView: View {
             } else {
                 List {
                     ForEach(savedItems) { item in
-                        // MAPEAMENTO CORRIGIDO: Passamos o título guardado para o campo title do objeto Media
                         let media = Media(
                             id: Int(item.id),
-                            title: item.title, // Atribuição direta garante que o título não seja nulo
+                            title: item.title,
                             name: nil,
                             overview: item.overview ?? "",
                             posterPath: item.posterPath,
-                            backdropPath: nil, // Será nil até adicionares o campo à entidade
+                            backdropPath: nil,
                             mediaType: item.mediaType,
-                            voteAverage: 0.0
+                            voteAverage: 0.0,
+                            releaseDate: nil,
+                            firstAirDate: nil
                         )
                         
                         NavigationLink(value: media) {
