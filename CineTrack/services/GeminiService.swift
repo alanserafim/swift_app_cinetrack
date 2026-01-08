@@ -1,14 +1,12 @@
 //
 //  GeminiService.swift
 //  CineTrack
-//
-//  Created by user280031 on 1/7/26.
-//
+
 import SwiftUI
 import CoreData
 
 class GeminiService {
-    private let apiKey = "AIzaSyABK-y19W1hSzYerSgNNCGHk9L0pt_fuKg" // Chave fornecida pelo ambiente
+    private let apiKey = "AIzaSyABK-y19W1hSzYerSgNNCGHk9L0pt_fuKg"
     private let model = "gemini-2.5-flash-preview-09-2025"
     
     func getRecommendations(prompt: String) async throws -> [String] {

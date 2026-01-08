@@ -1,9 +1,6 @@
 //
 //  Persistence.swift
 //  CineTrack
-//
-//  Created by user280031 on 1/6/26.
-//
 
 import CoreData
 
@@ -12,7 +9,6 @@ struct PersistenceController {
     let container: NSPersistentContainer
     
     init(inMemory: Bool = false) {
-        // ATENÇÃO: O nome abaixo deve ser IGUAL ao nome do seu ficheiro .xcdatamodeld
         container = NSPersistentContainer(name: "CineTrack")
         
         if inMemory {

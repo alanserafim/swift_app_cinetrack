@@ -1,9 +1,7 @@
 //
 //  Media.swift
 //  CineTrack
-//
-//  Created by user280031 on 1/6/26.
-//
+
 import SwiftUI
 
 struct MediaResponse: Codable {
@@ -19,8 +17,8 @@ struct Media: Codable, Identifiable, Hashable {
     let backdropPath: String?
     let mediaType: String?
     let voteAverage: Double
-    let releaseDate: String?      // Para filmes
-    let firstAirDate: String?    // Para séries
+    let releaseDate: String?
+    let firstAirDate: String?
     
     enum CodingKeys: String, CodingKey {
         case id, overview, title, name

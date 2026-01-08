@@ -1,9 +1,6 @@
 //
 //  HeroSectionView.swift
 //  CineTrack
-//
-//  Created by user280031 on 1/6/26.
-//
 
 import SwiftUI
 
@@ -46,7 +43,7 @@ struct HeroSectionView: View {
                     .font(.system(size: 26, weight: .bold, design: .rounded))
                     .foregroundColor(.white)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.5) // Permite encolher mais para caber
+                    .minimumScaleFactor(0.5)
                     .multilineTextAlignment(.leading)
                 
                 Text(media.overview)
@@ -57,7 +54,7 @@ struct HeroSectionView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(20)
-            .padding(.trailing, 10) // Evita que o texto encoste na borda direita
+            .padding(.trailing, 10) 
         }
         .cornerRadius(16)
         .padding(.horizontal)
