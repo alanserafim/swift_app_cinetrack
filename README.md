@@ -9,7 +9,9 @@
 * Desenvolvimento de Aplicativos IOS
 
 ### Imagens do Projeto
- 
+
+<img src="./Docs/screens.png" width="1080px" alt="Telas do projeto"/><br>
+
 ## Ferramentas
 As seguintes ferramentas foram usadas na construção do projeto:
 
@@ -68,7 +70,7 @@ O App fornece sugestões personalizadas através da aplicação de inteligência
 
 A ideia do diagrama de classes de domínio é fornecer um documentação enxuta que será utilizada como ponto de partida para o desenvolvimento do projeto, sem a preocupação com os demais detalhes da UML.
 
-<img src="./Docs/driagrama_classes.png" width="480px" alt="Foto do Alan"/><br>
+<img src="./Docs/driagrama_classes.png" width="480px" alt="diagrama de classes"/><br>
 
 
 ### Prototipação
