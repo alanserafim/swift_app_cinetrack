@@ -11,6 +11,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		1D1E7B0E2F11469A00F7D92B /* Docs */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Docs;
+			sourceTree = "<group>";
+		};
 		1D6A824D2F0D1D3B00AEA81D /* CineTrack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CineTrack;
@@ -32,6 +37,7 @@
 		1D6A82422F0D1D3B00AEA81D = {
 			isa = PBXGroup;
 			children = (
+				1D1E7B0E2F11469A00F7D92B /* Docs */,
 				1D6A824D2F0D1D3B00AEA81D /* CineTrack */,
 				1D6A824C2F0D1D3B00AEA81D /* Products */,
 			);
@@ -61,6 +67,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				1D1E7B0E2F11469A00F7D92B /* Docs */,
 				1D6A824D2F0D1D3B00AEA81D /* CineTrack */,
 			);
 			name = CineTrack;
