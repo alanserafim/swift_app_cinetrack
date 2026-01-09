@@ -19,7 +19,6 @@ struct ExploreView: View {
         ScrollView {
             VStack(spacing: 25) {
                 if !searchText.isEmpty {
-                    // Busca refinada para respeitar larguras
                     LazyVStack(alignment: .leading, spacing: 15) {
                         Text("Resultados para '\(searchText)'")
                             .font(.headline)
@@ -32,9 +31,7 @@ struct ExploreView: View {
                             }
                         }
                     }
-                    .padding(.top)
                 } else {
-                    // Layout Principal
                     VStack(spacing: 30) {
                         if let featured = trending.first {
                             NavigationLink(value: featured) {
@@ -43,8 +40,8 @@ struct ExploreView: View {
                         }
                         
                         MediaShelf(title: "Filmes em Destaque", items: popularMovies, icon: "film.fill")
-                        MediaShelf(title: "Séries para Você", items: popularTV, icon: "tv.fill")
-                        MediaShelf(title: "Bombando na Semana", items: Array(trending.dropFirst()), icon: "flame.fill")
+                        MediaShelf(title: "Séries populares", items: popularTV, icon: "tv.fill")
+                        MediaShelf(title: "Bombando", items: Array(trending.dropFirst()), icon: "flame.fill")
                     }
                 }
             }

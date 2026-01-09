@@ -24,7 +24,6 @@ struct MediaDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
-                // FALLBACK: Se não houver backdropPath salvo, usa o posterURL como fundo
                 AsyncImage(url: media.fullBackdropURL ?? media.fullPosterURL) { $0.resizable().aspectRatio(contentMode: .fit) }
                     placeholder: { Rectangle().fill(Color.brandSecondary) }
                 .frame(height: 280).clipped()
@@ -50,7 +49,7 @@ struct MediaDetailView: View {
                         }
                     }
                     
-                    // BARRA DE INFORMAÇÕES: Ano, Nota, Tipo
+                    // BARRA DE INFORMAÇÕES
                     HStack(spacing: 15) {
                         if !media.releaseYear.isEmpty {
                             Label(media.releaseYear, systemImage: "calendar")
@@ -88,7 +87,7 @@ struct MediaDetailView: View {
                     
                     Spacer(minLength: 30)
                     
-                    // Botão de Ação Principal
+                    // Botão de Ação
                     Button(action: toggleFavorite) {
                         Label(isFavorite ? "Remover da Minha Lista" : "Adicionar à Minha Lista",
                               systemImage: isFavorite ? "trash" : "plus.circle")

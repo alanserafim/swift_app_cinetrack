@@ -30,8 +30,8 @@ struct AIAssistantView: View {
                 Spacer()
                 VStack(spacing: 20) {
                     Image(systemName: "sparkles").font(.system(size: 80)).foregroundColor(.brandAccent)
-                    Text("O que queres ver hoje?").font(.title2).bold().foregroundColor(.white)
-                    Text("Ex: 'Sugere-me séries de terror de 2025'").font(.subheadline).foregroundColor(.gray)
+                    Text("O que você quer assistir hoje?").font(.title2).bold().foregroundColor(.white)
+                    Text("Ex: 'Me mostre as melhores séries de ficção científica de 2025'").font(.subheadline).foregroundColor(.gray)
                 }
                 Spacer()
             } else {
@@ -48,7 +48,7 @@ struct AIAssistantView: View {
             VStack {
                 Divider().background(Color.gray.opacity(0.3))
                 HStack(spacing: 12) {
-                    TextField("Pergunta à IA...", text: $userPrompt)
+                    TextField("Pergunte à IA...", text: $userPrompt)
                         .padding(12)
                         .background(Color.brandSecondary)
                         .cornerRadius(10)

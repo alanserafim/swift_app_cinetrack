@@ -5,16 +5,7 @@
 import SwiftUI
 import CoreData
 
-
 struct MainTabView: View {
-    init() {
-        // Estilização da TabBar para usar o fundo azul marinho profundo
-        let appearance = UITabBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(.brandBackground)
-        UITabBar.appearance().standardAppearance = appearance
-        UITabBar.appearance().scrollEdgeAppearance = appearance
-    }
     
     var body: some View {
         TabView {

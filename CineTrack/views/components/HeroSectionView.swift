@@ -21,12 +21,6 @@ struct HeroSectionView: View {
             }
             .frame(height: 380)
             
-            LinearGradient(
-                gradient: Gradient(colors: [.clear, .brandBackground.opacity(0.7), .brandBackground]),
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: "star.fill")
