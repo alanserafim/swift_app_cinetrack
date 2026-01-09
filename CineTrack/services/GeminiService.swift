@@ -6,7 +6,7 @@ import SwiftUI
 import CoreData
 
 class GeminiService {
-    private let apiKey = "AIzaSyABK-y19W1hSzYerSgNNCGHk9L0pt_fuKg"
+    private let apiKey = "API_KEY"
     private let model = "gemini-2.5-flash-preview-09-2025"
     
     func getRecommendations(prompt: String) async throws -> [String] {
