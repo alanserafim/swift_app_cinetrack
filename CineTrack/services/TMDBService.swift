@@ -6,11 +6,9 @@ import SwiftUI
 
 class TMDBService {
 
-    private let apiKey = "3b64981e06d0fc1f6980ef1817b9601f"
+    private let apiKey = "API_KEY"
     private let baseURL = "https://api.themoviedb.org/3"
-    private let apiToken = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzYjY0OTgxZTA2ZDBmYzFmNjk4MGVmMTgxN2I5NjAxZiIsIm5iZiI6MTc2NzQ4NTUyOS4xMTUsInN1YiI6IjY5NTliMDU5NDA3MzNlZjZhMWNiZGY4NyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.ZGfZDZJAApz2f_kOd1Ygqn7oiblg9BsFqj_W8_zB90k"
     
-    func searchMulti(query: String) async throws -> [Media] {
         guard !apiKey.isEmpty else {
             print("Erro: API Key não configurada.")
             return []
