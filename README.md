@@ -68,12 +68,14 @@ O App fornece sugestões personalizadas através da aplicação de inteligência
 
 A ideia do diagrama de classes de domínio é fornecer um documentação enxuta que será utilizada como ponto de partida para o desenvolvimento do projeto, sem a preocupação com os demais detalhes da UML.
 
+<img src="./Docs/driagrama_classes.png" width="480px" alt="Foto do Alan"/><br>
+
+
 ### Prototipação
 
 O modelo de prototipação escolhido foi o mockup de alta fidelidade com as principais telas da aplicação.
 
-
-<!-- ![Prototipação](./docs/prototipacao.png) -->
+![Prototipação](./Docs/prototipacao.png) 
 
 ### Links do Projeto
 
